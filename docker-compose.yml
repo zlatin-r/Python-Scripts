@@ -1,0 +1,36 @@
+version: '3.8'
+
+# Defines the services (containers) for your application
+services:
+  postgres-server:
+    # Specifies the Docker image to use
+    image: postgres
+    
+    # Sets the exact container name, mirroring the --name flag
+    container_name: postgres-server
+    
+    # Sets environment variables, mirroring the -e flags
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      # Optional: Setting the default database name
+      POSTGRES_DB: klimabg_db 
+      
+    # Maps the host port (left) to the container port (right), mirroring the -p flag
+    ports:
+      - "5432:5432"
+      
+    # Defines the volume mapping, mirroring the -v flag
+    # Note: The official Postgres image stores data in /var/lib/postgresql/data, 
+    # so we map the named volume 'klimabg-data' to this standard directory.
+    volumes:
+      - klimabg-data:/var/lib/postgresql/data
+      
+    # Restarts the container if it stops for any reason
+    restart: always
+
+# Defines the named volumes used by the services
+volumes:
+  klimabg-data:
+    # This block defines the 'klimabg-data' volume, which will persist your database data 
+    # even if the 'postgres-server' container is stopped or removed.
